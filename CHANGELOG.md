@@ -6,6 +6,38 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.11] - 2026-12-01
+
+Croissaint 0.2.11 merges upstream through `0f0fdd91` (upstream v3.4.5) while preserving the fork's branding, desktop pets, updater target, privacy choices, and removed online services.
+
+### Added
+- The Command Bar calculator handles arithmetic with units, including rates such as `100 km / 2 h to km/h` and mixed measurements such as `5 ft 11 in in cm`.
+- Keep Awake can keep an automatic session active through a charger interruption of up to 60 seconds, set in the Power rule. The default is zero.
+- Settings > Advanced > Backup can save current preferences to the XDG settings file.
+- Dynamic Island can show Cursor's active project, new turns and completion notices, and AI Agents shows Cursor token usage from local transcripts.
+
+### Changed
+- Croissaint starts without loading unused Shelf, display and Command Bar services.
+- The window switcher opens faster on repeated shortcuts and follows the most recently focused window. Esc cancels while it checks for new windows.
+- Clipboard history searches long entries in the background.
+- Window move gestures and edge snapping share one pointer tap. Starting another drag, or handing it to macOS with Option, cancels a pending snap.
+- Low disk space alerts repeat at most once every six hours per volume, with an earlier alert below half the threshold.
+
+### Fixed
+- Fan Control retries a saved curve after sleep when the hardware needs time, shows the reason for a safety stop, and keeps custom curves on the MacBookPro18,3 while the GPU sleeps.
+- Mic Mute limits writes to unresponsive virtual inputs, verifies silence, and can restore every muted microphone when a call app unmutes one (off by default).
+- Monitor speakers that stay silent at zero volume can play again, and monitors behind the built-in HDMI converter are reachable for brightness and volume.
+- Dynamic Island hands volume keys to macOS on USB outputs without a usable volume control, leaves room for menu bar icons on macOS 27, keeps Explore search text, and accepts Finder drops on the Media tool.
+- Cleaner protects data matched to installed audio plugins and rechecks login items before removing them. The uninstaller and cleaner count files next to symbolic links.
+- The disk image installer skips hidden mounts, temporary build images and folders marked with `.croissaint-no-install`.
+- Screenshots: clicking a window in the frozen picker captures its live contents, the editor uses less memory, and Undo works while typing a caption.
+- The mixer gives apps launched by another app (such as Steam games) their own controls. Audio priority recognizes returning AirPlay receivers.
+- Clipboard history keeps spreadsheet cells as tab-separated text. Shelf stays responsive while preparing drags from slow volumes.
+- The window switcher steps aside for exclusive full-screen games and recovers when macOS pauses its input filter.
+- Camera Preview fits wide and portrait video, the Homebrew filter fits long labels, and panel controls work when clicked from another app.
+- Settings opens on Macs without a backlit keyboard. Super Key waits for Bluetooth keyboards after login or wake.
+- AI Agents includes GPT-6.2 models in API cost estimates.
+
 ## [0.2.10] - 2026-11-13
 
 Croissaint 0.2.10 merges upstream through `ce127647` (upstream v3.4.4) while preserving the fork's branding, desktop pets, updater target, privacy choices, and removed online services.
