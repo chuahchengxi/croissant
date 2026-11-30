@@ -548,8 +548,6 @@ if (( TEST )); then
         Sources/Croissaint/Services/QuickTools/QuickToolsSupport.swift
         Sources/Croissaint/Services/CommandBar/CommandBarSupport.swift
         Sources/Croissaint/Services/CommandBar/CommandBarPreferences.swift
-        Sources/Croissaint/Services/CommandBar/CommandBarMath.swift
-        Sources/Croissaint/Services/CommandBar/CommandBarUnits.swift
         Sources/Croissaint/Services/CommandBar/CommandBarColors.swift
         Sources/Croissaint/Services/CommandBar/CommandBarEmoji.swift
         Sources/Croissaint/Services/CommandBar/CommandBarLinks.swift
@@ -648,6 +646,15 @@ if (( TEST )); then
         Sources/Croissaint/Services/WindowLayout/WindowStageManagerSupport.swift
         Sources/Croissaint/Core/WindowStageManagerStrings.swift
         Sources/Croissaint/Core/WindowEdgeSnapRestoreStrings.swift
+        Sources/Croissaint/Services/AgentUsage/Harness/CursorReader.swift
+        Sources/Croissaint/Services/AgentUsage/Harness/CursorTranscriptAccess.swift
+        Sources/Croissaint/Services/Notch/NotchMenuBarSpace.swift
+        Sources/Croissaint/UI/Notch/NotchAgentComponents.swift
+        Sources/Croissaint/UI/MenuPanel/PanelHomebrewFilterPicker.swift
+        Sources/Croissaint/Services/CommandBar/CommandBarUnitCatalog.swift
+        Sources/Croissaint/Services/CommandBar/CommandBarExpressions.swift
+        Sources/Croissaint/Services/CommandBar/CommandBarCalculator.swift
+        Sources/Croissaint/Services/Switcher/SwitcherExclusiveFullscreenWatch.swift
         Tests/*.swift
         build/generated-tests/*.swift
     )
@@ -717,7 +724,9 @@ swiftc -O -target "$TARGET" -sdk "$SDK" "${SDK_COMPAT_FLAGS[@]}" -emit-library \
     -o "build/$NOW_PLAYING_ADAPTER"
 
 echo "▸ Generating app icon…"
-swift Tools/MakeIcon.swift build/AppIcon.iconset
+# Use the same pinned SDK as the app build: the default MacOSX.sdk may be 27,
+# whose Command Line Tools copy is missing Foundation headers MakeIcon needs.
+swift -sdk "$SDK" Tools/MakeIcon.swift build/AppIcon.iconset
 xattr -c -r build/AppIcon.iconset build/AppIcon.icns build/MenuBarIcon.png build/MenuBarIcon@2x.png build/BrandMark.png 2>/dev/null || true
 ACTOOL_BIN="$(xcrun --find actool 2>/dev/null || true)"
 ICON_TMP="$(mktemp -d)"
